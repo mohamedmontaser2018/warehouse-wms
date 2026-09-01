@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: warehouse_wms
+      POSTGRES_USER: warehouse_wms
+      POSTGRES_PASSWORD: warehouse_wms_pw
+    ports:
+      - "5432:5432"
+    volumes:
+      - warehouse_wms_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warehouse_wms -d warehouse_wms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/warehouse_wms
+      DB_USER: warehouse_wms
+      DB_PASSWORD: warehouse_wms_pw
+      JWT_SECRET: change-me-in-production-please-32bytes-min
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  warehouse_wms_pgdata:

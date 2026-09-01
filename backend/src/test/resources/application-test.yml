@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/warehouse_wms_test
+    username: warehouse_wms
+    password: warehouse_wms_pw
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    clean-disabled: false
+    locations: classpath:db/migration
+
+wms:
+  jwt:
+    secret: test-only-secret-key-change-me-please-32bytes-min
+    access-token-ttl-minutes: 15
+    refresh-token-ttl-days: 7
+
+logging:
+  level:
+    com.wms: INFO

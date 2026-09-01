@@ -1,0 +1,45 @@
+# --- Backend (Gradle/Java) ---
+backend/build/
+backend/.gradle/
+backend/out/
+backend/bin/
+backend/hs_err_pid*.log
+backend/*.log
+!backend/gradle/wrapper/gradle-wrapper.jar
+
+# --- Frontend (Next.js) ---
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env*.local
+
+# --- Mobile (Flutter) ---
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/**/*.iml
+
+# --- Env / secrets ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- IDE ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# --- Misc ---
+*.tmp
+*.log
+node_modules/
